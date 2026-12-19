@@ -160,7 +160,67 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: Main flow on the emulator
+          # Scan, play, favourite and new playlist in the debug app.
+          - flow: debug
+            name: End to end test of the debug app
+            tasks: ':app:connectedDebugAndroidTest'
+          # The same flow on the release app as R8 shrinks it, driven from outside, so a class that
+          # R8 removed by mistake fails here and not on a phone.
+          - flow: release
+            name: End to end test of the shrunk release app
+            tasks: >-
+              :baselineprofile:connectedBenchmarkReleaseAndroidTest
+              -Pandroid.testInstrumentationRunnerArguments.class=com.siliconcircuits.tarangini.baselineprofile.ReleaseFlowTest
+              -Pandroid.testInstrumentationRunnerArguments.releaseFlow=true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check the Gradle wrapper
+        uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+
+      - name: Let the emulator use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      # The emulator is started with the tools of the SDK on the runner, so no outside action is needed.
+      - name: Start an emulator
+        run: |
+          tools="$ANDROID_HOME/cmdline-tools/latest/bin"
+          adb="$ANDROID_HOME/platform-tools/adb"
+          image="system-images;android-35;google_apis;x86_64"
+          # avdmanager and the emulator look in different folders by default; give both the same one.
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          # "yes" stops when sdkmanager closes the pipe; that is not a failure.
+          (yes || true) | "$tools/sdkmanager" --install "$image" emulator platform-tools > /dev/null
+          echo no | "$tools/avdmanager" create avd --name ci --package "$image" --device pixel_6
+          "$ANDROID_HOME/emulator/emulator" -avd ci -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          # Print the emulator's own log when it does not come up, so the cause shows in the job.
+          if ! timeout 300 "$adb" wait-for-device ||
+            ! timeout 600 bash -c "until [ \"\$($adb shell getprop sys.boot_completed | tr -d '\r')\" = 1 ]; do sleep 5; done"; then
+            ls -l /dev/kvm || true
+            tail -n 80 "$RUNNER_TEMP/emulator.log"
+            exit 1
+          fi
+          for scale in window_animation_scale transition_animation_scale animator_duration_scale; do
+            "$adb" shell settings put global "$scale" 0
+          done
+
+      - name: Main flow on the emulator
         run: ./gradlew ${{ matrix.tasks }} --stacktrace
 
       - name: Upload the reports of a failed run
