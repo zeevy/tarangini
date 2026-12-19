@@ -151,10 +151,27 @@ jobs:
           if-no-files-found: ignore
 
   end-to-end:
-    name: End to end test on an emulator
+    name: ${{ matrix.name }}
     # The same hosted runner. It has KVM, so the emulator runs at full speed.
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    # One emulator for each flow, so the two run side by side. A failure of one does not stop the other.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Scan, play, favourite and new playlist in the debug app.
+          - flow: debug
+            name: End to end test of the debug app
+            tasks: ':app:connectedDebugAndroidTest'
+          # The same flow on the release app as R8 shrinks it, driven from outside, so a class that
+          # R8 removed by mistake fails here and not on a phone.
+          - flow: release
+            name: End to end test of the shrunk release app
+            tasks: >-
+              :baselineprofile:connectedBenchmarkReleaseAndroidTest
+              -Pandroid.testInstrumentationRunnerArguments.class=com.siliconcircuits.tarangini.baselineprofile.ReleaseFlowTest
+              -Pandroid.testInstrumentationRunnerArguments.releaseFlow=true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -203,23 +220,14 @@ jobs:
             "$adb" shell settings put global "$scale" 0
           done
 
-      # The main flow of the real app: scan, play, favourite, new playlist. A failed test fails the job.
-      - name: Main flows on the emulator
-        run: ./gradlew :app:connectedDebugAndroidTest --stacktrace
-
-      # The same flow on the release app as R8 shrinks it, driven from outside, so a class that R8
-      # removed by mistake fails here and not on a phone.
-      - name: Main flow on the shrunk release app
-        run: >-
-          ./gradlew :baselineprofile:connectedBenchmarkReleaseAndroidTest --stacktrace
-          -Pandroid.testInstrumentationRunnerArguments.class=com.siliconcircuits.tarangini.baselineprofile.ReleaseFlowTest
-          -Pandroid.testInstrumentationRunnerArguments.releaseFlow=true
+      - name: Main flow on the emulator
+        run: ./gradlew ${{ matrix.tasks }} --stacktrace
 
       - name: Upload the reports of a failed run
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: end-to-end-reports
+          name: end-to-end-reports-${{ matrix.flow }}
           path: |
             app/build/reports/androidTests/
             baselineprofile/build/reports/androidTests/
