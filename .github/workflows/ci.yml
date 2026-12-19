@@ -16,8 +16,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  checks:
-    name: Build, tests and checks
+  tests:
+    name: Unit tests
     # A GitHub hosted Linux runner. The repo is public, so its minutes are free.
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -41,15 +41,95 @@ jobs:
         with:
           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
 
-      - name: Find the Android SDK
-        # GitHub's runners come with the SDK and set ANDROID_HOME. The build downloads a missing platform.
-        run: |
-          test -d "${ANDROID_HOME:-}" || { echo "::error::No Android SDK on this runner (ANDROID_HOME is not set)"; exit 1; }
-
-      # Unit tests, build logic tests and the licence headers.
-      # The module dependency rules run in every Gradle call.
+      # The debug tests of every module and the plain Kotlin module, the release tests of the app (it
+      # has tests of its own for that build), the build logic tests and the licence headers.
       - name: Unit tests and build checks
-        run: ./gradlew test --stacktrace
+        run: >-
+          ./gradlew testDebugUnitTest :app:testReleaseUnitTest :core:domain:test
+          :build-logic:convention:test checkLicenceHeaders --stacktrace
+
+      - name: Upload the reports of a failed run
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-reports
+          path: |
+            **/build/reports/
+            **/build/outputs/roborazzi/
+            !**/build/reports/problems/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  checks:
+    name: Style, code rules, lint and licences
+    # A GitHub hosted Linux runner. The repo is public, so its minutes are free.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # A changed gradle-wrapper.jar must not run before it is checked.
+      - name: Check the Gradle wrapper
+        uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # A hosted runner starts empty. This keeps the downloaded libraries between runs. Only a push
+      # to main writes the cache, so a pull request cannot change what later runs read.
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+
+      # The module dependency rules run in every Gradle call.
+      - name: Style, code rules, lint and licences of shipped libraries
+        run: ./gradlew ktlintCheck detekt lint :app:licenseeAndroidRelease --continue --stacktrace
+
+      - name: Upload the reports of a failed run
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: check-reports
+          path: |
+            **/build/reports/
+            **/build/outputs/roborazzi/
+            !**/build/reports/problems/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  build:
+    name: Debug and release builds
+    # A GitHub hosted Linux runner. The repo is public, so its minutes are free.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # A changed gradle-wrapper.jar must not run before it is checked.
+      - name: Check the Gradle wrapper
+        uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # A hosted runner starts empty. This keeps the downloaded libraries between runs. Only a push
+      # to main writes the cache, so a pull request cannot change what later runs read.
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+
+      # The release build shows a library update that R8 cannot build. It does not prove the shrunk
+      # app runs; the end to end job runs it.
+      - name: Build the debug and release app
+        run: ./gradlew assembleDebug assembleRelease --stacktrace
 
       # The build writes the schema of the Room database again. A difference means an entity
       # changed with no new database version, or a schema file was not committed.
@@ -58,31 +138,11 @@ jobs:
           CHANGED=$(git status --porcelain -- core/data/schemas)
           test -z "$CHANGED" || { echo "::error::Schema files differ from git: $CHANGED"; exit 1; }
 
-      - name: Style (ktlint)
-        run: ./gradlew ktlintCheck
-
-      - name: Code rules (detekt)
-        run: ./gradlew detekt
-
-      - name: Android lint
-        run: ./gradlew lint
-
-      - name: Licences of shipped libraries
-        run: ./gradlew :app:licenseeAndroidRelease
-
-      - name: Build the debug app
-        run: ./gradlew assembleDebug --stacktrace
-
-      # Shows a library update that R8 cannot build. It does not prove the shrunk app runs;
-      # the end to end job runs it.
-      - name: Build the release app
-        run: ./gradlew assembleRelease --stacktrace
-
       - name: Upload the reports of a failed run
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: reports
+          name: build-reports
           path: |
             **/build/reports/
             **/build/outputs/roborazzi/
@@ -165,3 +225,18 @@ jobs:
             baselineprofile/build/reports/androidTests/
           retention-days: 7
           if-no-files-found: ignore
+
+  # The one check the protection of main asks for. It passes only when the three jobs above pass.
+  result:
+    name: Build, tests and checks
+    needs: [tests, checks, build]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: All three jobs passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          test "$RESULTS" = "success success success"
