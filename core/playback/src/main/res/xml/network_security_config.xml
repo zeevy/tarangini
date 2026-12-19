@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) Silicon Circuits and the Tarangini contributors. This file
+  is part of Tarangini, free software under the GNU General Public License,
+  version 3 only. See the LICENSE file. SPDX-License-Identifier: GPL-3.0-only
+-->
+<!--
+  Plain http is off. The app has no radio in this release, so nothing in it needs plain http.
+  Many radio stations stream over plain http only. When radio comes back, plain http comes back
+  with it for media streams, and the test NetworkSecurityTest in the app is changed with it.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) Silicon Circuits and the Tarangini contributors. This file
+  is part of Tarangini, free software under the GNU General Public License,
+  version 3 only. See the LICENSE file. SPDX-License-Identifier: GPL-3.0-only
+-->
+<resources>
+    <string name="s3_name">Amazon S3</string>
+    <string name="s3_other_name">Other S3 service</string>
+    <string name="s3_not_set_up">Play songs from your own S3 bucket</string>
+    <string name="s3_other_note">Play songs from R2, MinIO, Wasabi or a service like them</string>
+    <string name="s3_add_storage">Add storage</string>
+    <string name="s3_bucket">Bucket %1$s</string>
+    <string name="s3_bucket_folder">Bucket %1$s, folder %2$s</string>
+    <string name="cloud_edit">Edit</string>
+    <string name="cloud_remove">Remove</string>
+    <string name="cloud_remove_title">Remove %1$s?</string>
+    <string name="cloud_remove_question">Its songs leave your library.</string>
+
+    <string name="s3_step_bucket">Bucket</string>
+    <string name="s3_step_key">Key</string>
+    <string name="s3_step_test">Test</string>
+    <string name="s3_progress">Step %1$d of 3, %2$s</string>
+    <string name="s3_heading_bucket">Which bucket holds your music?</string>
+    <string name="s3_heading_key">Give a read-only key</string>
+    <string name="s3_heading_test">Testing</string>
+
+    <string name="s3_field_bucket">Bucket name</string>
+    <string name="s3_field_bucket_note">For example my-music</string>
+    <string name="s3_field_folder">Folder in the bucket</string>
+    <string name="s3_field_folder_note">Leave empty for the whole bucket</string>
+    <string name="s3_field_endpoint">Service address</string>
+    <string name="s3_field_endpoint_note">For example r2.example.com</string>
+    <string name="s3_field_region">Region, such as ap-south-1</string>
+    <string name="s3_field_access_key">Access key ID</string>
+    <string name="s3_field_secret">Secret access key</string>
+    <string name="s3_field_secret_note">Leave empty to keep the saved key.</string>
+    <string name="s3_wrong_form">This does not look right</string>
+    <string name="s3_field_ok">Looks right</string>
+    <string name="s3_region_finding">Finding the region</string>
+    <string name="s3_region_found">Region %1$s</string>
+    <string name="s3_region_not_found">The region was not found. Pick it from the list.</string>
+    <string name="s3_region_mumbai">Mumbai ap-south-1</string>
+    <string name="s3_region_hyderabad">Hyderabad ap-south-2</string>
+    <string name="s3_region_singapore">Singapore ap-southeast-1</string>
+    <string name="s3_region_frankfurt">Frankfurt eu-central-1</string>
+    <string name="s3_region_virginia">N. Virginia us-east-1</string>
+
+    <string name="s3_key_help">The key needs only List and Get on this bucket. It is stored encrypted on this phone and sent only to your S3 service.</string>
+    <string name="s3_lock_note">Tarangini only reads from your bucket. It never uploads or deletes.</string>
+    <string name="s3_guide_open">How to make a read-only key</string>
+    <string name="s3_guide_title">A read-only key</string>
+    <string name="s3_guide_1">1. In your S3 service, make a new user. It needs no sign in.</string>
+    <string name="s3_guide_2">2. Give the user a policy with only List and Get on your bucket.</string>
+    <string name="s3_guide_3">3. Make an access key for the user.</string>
+    <string name="s3_guide_4">4. Copy the key ID and the secret here.</string>
+    <string name="s3_guide_close">Close</string>
+
+    <string name="s3_next">Next</string>
+    <string name="s3_save">Test and connect</string>
+    <string name="s3_done">Done</string>
+    <string name="s3_test_again">Test again</string>
+    <string name="s3_back">Previous step</string>
+    <string name="s3_cancel">Cancel</string>
+
+    <string name="s3_check_bucket">Bucket reached</string>
+    <string name="s3_check_key">The key can read the files</string>
+    <string name="s3_check_waiting">Waiting</string>
+    <string name="s3_check_running">Checking</string>
+    <string name="s3_check_passed">Passed</string>
+    <string name="s3_check_failed">Failed</string>
+    <string name="s3_connected">Connected</string>
+    <string name="s3_connected_text">Songs in your bucket join your library and play over the network.</string>
+    <string name="s3_cause_no_bucket">There is no such bucket.</string>
+    <string name="s3_cause_no_bucket_text">Check the name, the folder and the region.</string>
+    <string name="s3_cause_key_refused">The key is refused.</string>
+    <string name="s3_cause_key_refused_text">Check the key ID and the secret, and that the key can List and Get on this bucket.</string>
+    <string name="s3_cause_no_answer">There was no answer.</string>
+    <string name="s3_cause_no_answer_text">Check your network, the region and the service address.</string>
+    <string name="s3_go_bucket">Back to the bucket step</string>
+    <string name="s3_go_key">Back to the key step</string>
+</resources>

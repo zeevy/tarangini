@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) Silicon Circuits and the Tarangini contributors. This file
+  is part of Tarangini, free software under the GNU General Public License,
+  version 3 only. See the LICENSE file. SPDX-License-Identifier: GPL-3.0-only
+-->
+<resources>
+    <string name="full_source_title">Source</string>
+    <string name="full_source_cloud">In cloud storage. It needs a network to play.</string>
+    <string name="full_source_downloaded">Downloaded from cloud storage. It plays offline.</string>
+    <string name="full_source_remove">Remove download</string>
+</resources>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) Silicon Circuits and the Tarangini contributors. This file
+  is part of Tarangini, free software under the GNU General Public License,
+  version 3 only. See the LICENSE file. SPDX-License-Identifier: GPL-3.0-only
+-->
+<resources>
+    <string name="settings_page_stats">Your stats</string>
+    <string name="settings_home_stats">Hours played, data used, library size</string>
+
+    <string name="stats_loading">Counting your music</string>
+    <string name="stats_loading_text">This takes a moment.</string>
+    <string name="stats_note_month">This month: %1$s</string>
+
+    <string name="stats_group_listening">Listening</string>
+    <string name="stats_hours">Time played</string>
+    <string name="stats_songs_played">Songs played</string>
+    <string name="stats_average_day">Average a day</string>
+    <string name="stats_streak">Longest streak</string>
+    <string name="stats_in_car">In the car</string>
+    <string name="stats_on_phone">On the phone: %1$s</string>
+    <plurals name="stats_days">
+        <item quantity="one">%1$s day</item>
+        <item quantity="other">%1$s days</item>
+    </plurals>
+    <string name="stats_duration_hours">%1$s h %2$d min</string>
+    <string name="stats_duration_minutes">%1$d min</string>
+
+    <string name="stats_group_data">Data from your cloud storage</string>
+    <string name="stats_streamed">Streamed</string>
+    <string name="stats_streamed_month">Streamed this month</string>
+    <string name="stats_downloaded">Downloaded</string>
+    <string name="stats_downloaded_month">Downloaded this month</string>
+    <string name="stats_data_split">Wi-Fi %1$s, mobile data %2$s</string>
+
+    <string name="stats_group_storage">Space on the phone</string>
+    <string name="stats_downloads_space">Downloaded songs</string>
+    <string name="stats_kept_space">Songs kept after playing</string>
+
+    <string name="stats_group_library">Library</string>
+    <string name="stats_library_songs">Songs</string>
+    <string name="stats_library_songs_split">On the phone %1$s, in the cloud %2$s</string>
+    <string name="stats_library_albums">Albums</string>
+    <string name="stats_library_artists">Artists</string>
+    <string name="stats_library_genres">Genres</string>
+    <string name="stats_library_playlists">Playlists</string>
+    <string name="stats_library_favourites">Favourites</string>
+    <string name="stats_library_length">Total length</string>
+    <string name="stats_library_size">Total size</string>
+    <string name="stats_library_never">Never played</string>
+
+    <string name="stats_group_top_songs">Most played songs</string>
+    <string name="stats_group_top_artists">Most played artists</string>
+    <string name="stats_group_top_albums">Most played albums</string>
+    <string name="stats_group_top_genres">Most played genres</string>
+    <plurals name="stats_plays">
+        <item quantity="one">%1$s play</item>
+        <item quantity="other">%1$s plays</item>
+    </plurals>
+
+    <string name="stats_reset_data">Reset data counters</string>
+    <string name="stats_reset_data_text">Sets the bytes used from your cloud storage back to zero. Time played stays.</string>
+    <string name="stats_reset_data_question">The data counters go back to zero. This cannot be undone.</string>
+    <string name="stats_reset_data_confirm">Reset</string>
+    <string name="stats_reset_data_done">Data counters reset</string>
+</resources>

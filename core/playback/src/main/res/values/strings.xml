@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) Silicon Circuits and the Tarangini contributors. This file
+  is part of Tarangini, free software under the GNU General Public License,
+  version 3 only. See the LICENSE file. SPDX-License-Identifier: GPL-3.0-only
+-->
+<resources>
+    <!-- The notification channel of the downloads, as Android lists it in the app's notification settings. -->
+    <string name="downloads_channel">Downloads</string>
+    <string name="downloads_channel_text">Progress of songs downloaded from your cloud storage</string>
+    <string name="car_library">Library</string>
+    <string name="car_songs">Songs</string>
+    <string name="car_albums">Albums</string>
+    <string name="car_artists">Artists</string>
+    <string name="car_genres">Genres</string>
+    <string name="car_folders">Folders</string>
+    <string name="car_play_all">Play all</string>
+    <string name="car_shuffle_all">Shuffle all</string>
+    <string name="car_playlists">Playlists</string>
+    <string name="car_favourites">Favourites</string>
+    <string name="car_recent">Recent</string>
+    <string name="car_most_played">Most played</string>
+    <string name="car_add_favourite">Add to favourites</string>
+    <string name="car_remove_favourite">Remove from favourites</string>
+    <string name="car_shuffle_on">Turn shuffle on</string>
+    <string name="car_shuffle_off">Turn shuffle off</string>
+    <string name="car_repeat_all">Repeat all songs</string>
+    <string name="car_repeat_one">Repeat this song</string>
+    <string name="car_repeat_off">Turn repeat off</string>
+    <string name="car_unknown_album">Unknown album</string>
+    <string name="car_unknown_artist">Unknown artist</string>
+    <string name="car_unknown_genre">Unknown</string>
+    <string name="car_nothing_found">Nothing in your library matches that</string>
+    <string name="car_no_songs">There are no songs in your library yet</string>
+    <string name="car_error_file">This song cannot be found</string>
+    <string name="car_error_network">Cannot reach this song. Check the network</string>
+    <string name="car_error_cannot_play">This song cannot be played</string>
+    <string name="car_error_sign_in">The cloud storage refused the key. Check it on the phone</string>
+    <string name="car_error_not_allowed">The cloud storage does not allow this song</string>
+    <string name="car_error_unknown">Playing did not work</string>
+    <string name="car_allow_audio">Allow access to audio files on your phone, when it is safe</string>
+</resources>

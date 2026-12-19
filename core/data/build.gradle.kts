@@ -1,0 +1,24 @@
+/*
+ * Copyright (C) Silicon Circuits and the Tarangini contributors. This file
+ * is part of Tarangini, free software under the GNU General Public License,
+ * version 3 only. See the LICENSE file. SPDX-License-Identifier: GPL-3.0-only
+ */
+
+plugins {
+    id("tarangini.android.library")
+    id("tarangini.android.hilt")
+    id("tarangini.android.room")
+}
+
+dependencies {
+    implementation(project(":core:domain"))
+
+    implementation(libs.androidx.core)
+    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.androidx.work.runtime)
+    implementation(libs.kotlinx.coroutines.android)
+
+    testImplementation(project(":core:testing"))
+    testImplementation(libs.androidx.work.testing)
+    testImplementation(libs.kotlinx.coroutines.test)
+}

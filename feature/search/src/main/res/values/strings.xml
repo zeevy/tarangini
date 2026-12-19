@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) Silicon Circuits and the Tarangini contributors. This file
+  is part of Tarangini, free software under the GNU General Public License,
+  version 3 only. See the LICENSE file. SPDX-License-Identifier: GPL-3.0-only
+-->
+<resources>
+    <string name="search_hint">Songs, albums, artists</string>
+    <string name="search_field">Search songs, albums and artists</string>
+    <string name="search_clear">Clear the search text</string>
+    <string name="search_start_title">Search your music</string>
+    <string name="search_start_text">Type a part of a title, an artist or an album.</string>
+    <string name="search_kinds">Show</string>
+    <string name="search_kind_all">All</string>
+    <string name="search_kind_songs">Songs</string>
+    <string name="search_kind_albums">Albums</string>
+    <string name="search_kind_artists">Artists</string>
+    <string name="search_group_count">%1$s · %2$d</string>
+    <string name="search_group_count_more">%1$s · %2$d+</string>
+    <string name="search_see_all">See all</string>
+    <string name="search_see_all_group">See all %1$s</string>
+    <string name="search_recent_title">Recent searches</string>
+    <string name="search_recent_clear">Clear</string>
+    <string name="search_recent_clear_description">Clear the recent searches</string>
+    <string name="search_none_headline">No matches for “%1$s”</string>
+    <string name="search_none_description">No matches for %1$s</string>
+    <string name="search_tip_spelling">Check the spelling, or try fewer letters</string>
+    <string name="search_tip_fields">Search looks at titles, artists and albums</string>
+    <string name="search_tip_phone">Only songs on the phone are searched. Pick Everywhere to look in the cloud too.</string>
+    <string name="search_tip_cloud">Only cloud songs are searched. Pick Everywhere to look on the phone too.</string>
+    <string name="search_tip_downloaded">Only downloaded songs are searched. Pick Everywhere to look in all of them.</string>
+    <string name="search_tip_scanning">Songs still being scanned from the cloud appear in a minute</string>
+    <string name="search_tip_songs">Only songs are searched. Pick All to look in albums and artists too.</string>
+    <string name="search_tip_albums">Only albums are searched. Pick All to look in songs and artists too.</string>
+    <string name="search_tip_artists">Only artists are searched. Pick All to look in songs and albums too.</string>
+    <string name="search_places">Where the songs come from</string>
+    <string name="search_place_all">Everywhere</string>
+    <string name="search_place_phone">Phone</string>
+    <string name="search_place_cloud">Cloud</string>
+    <string name="search_place_downloaded">Downloaded</string>
+    <string name="search_error_title">The search did not work</string>
+    <string name="search_error_text">Something went wrong on the phone. Change the text to try again.</string>
+</resources>

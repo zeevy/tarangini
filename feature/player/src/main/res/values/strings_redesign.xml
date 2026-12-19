@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) Silicon Circuits and the Tarangini contributors. This file
+  is part of Tarangini, free software under the GNU General Public License,
+  version 3 only. See the LICENSE file. SPDX-License-Identifier: GPL-3.0-only
+-->
+<resources>
+    <string name="player_previous">Previous track</string>
+    <string name="player_car_mode">Car mode</string>
+    <string name="player_open_full">Open the full player</string>
+    <plurals name="up_next_songs">
+        <item quantity="one">%1$d song · %2$s</item>
+        <item quantity="other">%1$d songs · %2$s</item>
+    </plurals>
+    <string name="full_more_from">More from %1$s</string>
+    <string name="full_view_all">View all</string>
+    <string name="full_view_album">View album</string>
+    <string name="player_try_again">Try again</string>
+    <string name="up_next_live">Live</string>
+    <string name="full_play_song">Play %1$s</string>
+    <string name="full_details_title">Song details</string>
+    <string name="full_detail_length">Length</string>
+    <string name="full_detail_album">Album</string>
+    <string name="full_detail_artist">Artist</string>
+    <string name="full_detail_track">Track</string>
+    <string name="full_detail_genre">Genre</string>
+    <string name="full_track_of">%1$d of %2$d</string>
+    <string name="full_tile_format">Format</string>
+    <string name="full_tile_bitrate">Bitrate</string>
+    <string name="full_tile_rate">Sample rate</string>
+    <string name="full_unit_kbps">kbps</string>
+    <string name="full_unit_khz">kHz</string>
+    <string name="full_detail_year">Year</string>
+    <string name="full_detail_place">File</string>
+    <string name="full_place_phone">On this phone</string>
+    <string name="full_place_cloud">In the cloud</string>
+    <string name="full_place_downloaded">Downloaded, plays offline</string>
+</resources>

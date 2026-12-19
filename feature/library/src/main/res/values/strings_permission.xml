@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) Silicon Circuits and the Tarangini contributors. This file
+  is part of Tarangini, free software under the GNU General Public License,
+  version 3 only. See the LICENSE file. SPDX-License-Identifier: GPL-3.0-only
+-->
+<resources>
+    <string name="library_permission_name">Files and media</string>
+    <string name="library_welcome_app">Tarangini</string>
+    <string name="library_welcome_title">No music yet</string>
+    <string name="library_welcome_subtitle">Let\'s find your songs</string>
+    <string name="library_welcome_text">Tarangini plays MP3, AAC, M4A and FLAC files from this phone. Allow access to your music so it can find them. It reads audio files only.</string>
+    <string name="library_welcome_allow">Allow access to music on this phone</string>
+    <string name="library_welcome_privacy">No account, no ads, no tracking.</string>
+    <string name="library_welcome_looks_for">What we look for</string>
+    <string name="library_welcome_files">MP3, AAC, M4A and FLAC files</string>
+    <string name="library_welcome_files_text">Anywhere in Music, Downloads or folders you pick</string>
+    <string name="library_welcome_likes">Your likes and playlists</string>
+    <string name="library_welcome_likes_text">Kept on this phone</string>
+    <string name="library_access_title">Access needed</string>
+    <string name="library_access_subtitle">Music on this phone</string>
+    <string name="library_access_text">Android has blocked Tarangini from reading your music files. To play songs from this phone, turn on %1$s for Tarangini in Android settings.</string>
+    <string name="library_access_step_1">Go to Android settings</string>
+    <string name="library_access_step_2">Tap Permissions</string>
+    <string name="library_access_step_3">Tap %1$s, then Allow</string>
+    <string name="library_access_open_settings">Open Android settings</string>
+    <string name="library_access_lock">Access to music is switched off</string>
+</resources>

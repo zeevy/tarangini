@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) Silicon Circuits and the Tarangini contributors. This file
+  is part of Tarangini, free software under the GNU General Public License,
+  version 3 only. See the LICENSE file. SPDX-License-Identifier: GPL-3.0-only
+-->
+<!-- Navy ground with three colour ribbons, drawn across the whole 108 unit canvas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#2B2F8C"
+        android:pathData="M0,0h108v108h-108z" />
+    <group android:scaleX="1.08" android:scaleY="1.08">
+        <path
+            android:pathData="M-4,52C16,28 34,28 50,46S82,64 104,42"
+            android:strokeWidth="7"
+            android:strokeLineCap="round"
+            android:strokeAlpha="0.6">
+            <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:startX="0"
+                    android:endX="100"
+                    android:type="linear">
+                    <item android:color="#5B6CFF" android:offset="0" />
+                    <item android:color="#A55BFF" android:offset="0.45" />
+                    <item android:color="#FF5FA2" android:offset="0.75" />
+                    <item android:color="#FFB04A" android:offset="1" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path
+            android:pathData="M-4,66C16,42 34,42 50,60S82,78 104,56"
+            android:strokeWidth="9"
+            android:strokeLineCap="round"
+            android:strokeAlpha="1">
+            <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:startX="0"
+                    android:endX="100"
+                    android:type="linear">
+                    <item android:color="#5B6CFF" android:offset="0" />
+                    <item android:color="#A55BFF" android:offset="0.45" />
+                    <item android:color="#FF5FA2" android:offset="0.75" />
+                    <item android:color="#FFB04A" android:offset="1" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path
+            android:pathData="M-4,80C16,56 34,56 50,74S82,92 104,70"
+            android:strokeWidth="7"
+            android:strokeLineCap="round"
+            android:strokeAlpha="0.6">
+            <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:startX="0"
+                    android:endX="100"
+                    android:type="linear">
+                    <item android:color="#5B6CFF" android:offset="0" />
+                    <item android:color="#A55BFF" android:offset="0.45" />
+                    <item android:color="#FF5FA2" android:offset="0.75" />
+                    <item android:color="#FFB04A" android:offset="1" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+</vector>

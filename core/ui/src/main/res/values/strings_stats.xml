@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) Silicon Circuits and the Tarangini contributors. This file
+  is part of Tarangini, free software under the GNU General Public License,
+  version 3 only. See the LICENSE file. SPDX-License-Identifier: GPL-3.0-only
+-->
+<resources>
+    <string name="storage_problem_sign_in">Sign in again</string>
+    <string name="storage_problem_sign_in_note">The storage refused the key. Tap Edit and enter it again.</string>
+    <string name="storage_problem_not_allowed">Access denied</string>
+    <string name="storage_problem_not_allowed_note">The key may not read this folder. Check its rights.</string>
+    <string name="storage_problem_limit">Too many requests</string>
+    <string name="storage_problem_limit_note">The storage asked for fewer requests. The next scan tries again.</string>
+    <string name="stats_title">In the library</string>
+    <plurals name="stats_songs">
+        <item quantity="one">%1$s song</item>
+        <item quantity="other">%1$s songs</item>
+    </plurals>
+    <plurals name="stats_albums">
+        <item quantity="one">%1$s album</item>
+        <item quantity="other">%1$s albums</item>
+    </plurals>
+    <plurals name="stats_artists">
+        <item quantity="one">%1$s artist</item>
+        <item quantity="other">%1$s artists</item>
+    </plurals>
+    <string name="stats_counts">%1$s, %2$s, %3$s</string>
+    <string name="stats_last_scan">Last scan: %1$s</string>
+    <string name="stats_never_scanned">Not scanned yet</string>
+</resources>

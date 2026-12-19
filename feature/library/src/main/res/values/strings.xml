@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) Silicon Circuits and the Tarangini contributors. This file
+  is part of Tarangini, free software under the GNU General Public License,
+  version 3 only. See the LICENSE file. SPDX-License-Identifier: GPL-3.0-only
+-->
+<resources>
+    <string name="library_title">Library</string>
+    <string name="favourites_title">Favourites</string>
+    <string name="favourites_empty_title">No liked songs yet</string>
+    <string name="favourites_empty_text">Open the menu of a song and choose Like. It shows here.</string>
+    <string name="favourites_empty_action">Find songs</string>
+    <string name="favourites_recent">Recently liked</string>
+    <string name="favourites_sort">Sort liked songs</string>
+    <string name="favourites_sort_recent">Recently liked</string>
+    <string name="favourites_sort_recent_chip">Recent</string>
+    <string name="favourites_sort_title">A to Z</string>
+    <string name="favourites_liked_songs">Liked songs</string>
+    <plurals name="favourites_count">
+        <item quantity="one">%1$s liked song</item>
+        <item quantity="other">%1$s liked songs</item>
+    </plurals>
+    <string name="favourites_facts">%1$s \u00B7 %2$s</string>
+    <string name="favourites_play">Play favourites</string>
+    <string name="library_tab_songs">Songs</string>
+    <string name="library_tab_albums">Albums</string>
+    <string name="library_tab_artists">Artists</string>
+    <string name="library_tab_genres">Genres</string>
+    <string name="library_tab_folders">Folders</string>
+    <string name="library_tab_playlists">Playlists</string>
+    <string name="library_tab_recent">Recent</string>
+    <string name="library_tab_most_played">Most played</string>
+    <string name="library_tab_never_played">Never played</string>
+    <string name="history_never_empty">Every song has been played</string>
+    <string name="history_never_text">Songs you have not heard yet show here.</string>
+    <string name="history_recent_empty">Nothing played yet</string>
+    <string name="history_most_empty">No most played songs yet</string>
+    <string name="history_empty_text">A song shows here once you heard a good part of it.</string>
+    <string name="playlist_play">Play the playlist</string>
+    <string name="playlist_shuffle">Play in a mixed order</string>
+    <string name="playlist_menu">More options for the playlist</string>
+    <string name="playlist_rename">Rename</string>
+    <string name="playlist_save">Save</string>
+    <string name="playlist_delete">Delete playlist</string>
+    <string name="playlist_delete_question">Delete the playlist %1$s? Its songs stay in your library.</string>
+    <string name="playlist_delete_confirm">Delete</string>
+    <string name="playlists_empty_title">No playlists yet</string>
+    <string name="playlists_empty_text">Make a new playlist, or import a playlist file with the button at the top.</string>
+    <string name="playlist_empty_title">No songs yet</string>
+    <string name="playlist_empty_text">Open the menu of a song and choose Add to playlist.</string>
+    <string name="playlist_remove">Remove from playlist</string>
+    <string name="playlist_move_up">Move up</string>
+    <string name="playlist_move_down">Move down</string>
+    <string name="playlist_edit">Edit</string>
+    <string name="playlist_edit_title">Edit playlist</string>
+    <string name="playlist_edit_ticked">%1$d selected</string>
+    <string name="playlist_edit_remove">Remove</string>
+    <string name="playlist_edit_select">Select</string>
+    <string name="playlist_edit_unselect">Unselect</string>
+    <string name="playlist_edit_discard_title">Discard changes?</string>
+    <string name="playlist_edit_discard_text">Your changes to this playlist are not saved.</string>
+    <string name="playlist_edit_discard">Discard</string>
+    <string name="playlist_edit_keep">Keep editing</string>
+    <string name="playlist_import">Import a playlist file</string>
+    <string name="playlist_import_too_large">This file is too large to be a playlist file.</string>
+    <string name="playlist_import_nothing">No song of this file is in your library. No playlist was made.</string>
+    <string name="playlist_import_failed">The file could not be read.</string>
+    <plurals name="playlist_import_done">
+        <item quantity="one">%1$d of %2$d song was found in your library.</item>
+        <item quantity="other">%1$d of %2$d songs were found in your library.</item>
+    </plurals>
+    <string name="playlist_import_not_found">Not found:</string>
+    <string name="playlist_export">Export to a file</string>
+    <string name="playlist_download">Download playlist</string>
+    <string name="playlist_remove_downloads">Remove downloads</string>
+    <string name="playlist_export_done">The playlist file was saved.</string>
+    <string name="playlist_export_failed">The file could not be saved.</string>
+    <string name="library_shuffle_all">Shuffle all</string>
+    <string name="library_settings">Settings</string>
+    <string name="library_lists">Library lists</string>
+    <string name="favourites_shuffle">Shuffle favourites</string>
+    <string name="album_title">Album</string>
+    <string name="detail_artist">Artist</string>
+    <string name="detail_folder">Folder</string>
+    <string name="detail_genre">Genre</string>
+    <string name="detail_playlist">Playlist</string>
+    <string name="album_kind">Album</string>
+    <string name="album_kind_year">Album \u00B7 %1$d</string>
+    <string name="length_minutes">%1$d min</string>
+    <string name="length_hours">%1$d h %2$d min</string>
+    <string name="album_facts">%1$s \u00B7 %2$s</string>
+    <string name="list_add_to_queue">Add to queue</string>
+    <plurals name="list_added_to_queue">
+        <item quantity="one">%d song added to the queue</item>
+        <item quantity="other">%d songs added to the queue</item>
+    </plurals>
+    <plurals name="library_count_songs">
+        <item quantity="one">%1$s song</item>
+        <item quantity="other">%1$s songs</item>
+    </plurals>
+    <plurals name="library_count_albums">
+        <item quantity="one">%1$s album</item>
+        <item quantity="other">%1$s albums</item>
+    </plurals>
+    <plurals name="library_count_artists">
+        <item quantity="one">%1$s artist</item>
+        <item quantity="other">%1$s artists</item>
+    </plurals>
+    <plurals name="library_count_genres">
+        <item quantity="one">%1$s genre</item>
+        <item quantity="other">%1$s genres</item>
+    </plurals>
+    <plurals name="library_count_folders">
+        <item quantity="one">%1$s folder</item>
+        <item quantity="other">%1$s folders</item>
+    </plurals>
+    <plurals name="library_count_playlists">
+        <item quantity="one">%1$s playlist</item>
+        <item quantity="other">%1$s playlists</item>
+    </plurals>
+    <string name="library_sort">Sort songs</string>
+    <string name="library_sort_albums">Sort albums</string>
+    <string name="library_sort_recently_added">Recently added</string>
+    <string name="library_sort_date_added_lower">newest first</string>
+    <string name="library_sort_duration_lower">shortest first</string>
+    <string name="library_order_title">A-Z</string>
+    <string name="library_order_artist">by artist</string>
+    <string name="library_order_album">by album</string>
+    <string name="library_menu">Menu</string>
+    <string name="library_sort_title">Title</string>
+    <string name="library_sort_artist">Artist</string>
+    <string name="library_sort_album">Album</string>
+    <string name="library_sort_date_added">Newest first</string>
+    <string name="library_sort_duration">Shortest first</string>
+    <string name="library_loading">Loading</string>
+    <string name="library_error_title">The library could not be read</string>
+    <string name="library_error_text">Something went wrong on the phone. Your music is not changed.</string>
+    <string name="library_error_retry">Try again</string>
+    <string name="library_empty_title">No music found</string>
+    <string name="library_empty_text">Copy MP3 or AAC files to your phone. They show here by themselves.</string>
+    <string name="library_empty_scan">Rescan</string>
+    <string name="library_empty_cloud">Connect %1$s</string>
+    <string name="library_folder_empty_title">Nothing here</string>
+    <string name="library_folder_empty_text">This folder has no songs now.</string>
+    <string name="artist_photo_credit">Photo: %1$s</string>
+</resources>

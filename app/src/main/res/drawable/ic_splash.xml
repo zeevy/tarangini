@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) Silicon Circuits and the Tarangini contributors. This file
+  is part of Tarangini, free software under the GNU General Public License,
+  version 3 only. See the LICENSE file. SPDX-License-Identifier: GPL-3.0-only
+-->
+<!-- The round Tarangini badge, sound bars over the ribbons for the splash screen. The system shows the middle 192 of 288 units. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288">
+    <group android:translateX="48" android:translateY="48" android:scaleX="1.92" android:scaleY="1.92">
+        <path
+            android:fillColor="#2B2F8C"
+            android:pathData="M4,50a46,46 0 1,0 92,0a46,46 0 1,0 -92,0Z" />
+        <group>
+            <clip-path android:pathData="M4,50a46,46 0 1,0 92,0a46,46 0 1,0 -92,0Z" />
+            <path
+                android:pathData="M-4,52C16,28 34,28 50,46S82,64 104,42"
+                android:strokeWidth="7"
+                android:strokeLineCap="round"
+                android:strokeAlpha="0.6">
+                <aapt:attr name="android:strokeColor">
+                    <gradient
+                        android:startX="0"
+                        android:endX="100"
+                        android:type="linear">
+                        <item android:color="#5B6CFF" android:offset="0" />
+                        <item android:color="#A55BFF" android:offset="0.45" />
+                        <item android:color="#FF5FA2" android:offset="0.75" />
+                        <item android:color="#FFB04A" android:offset="1" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+            <path
+                android:pathData="M-4,66C16,42 34,42 50,60S82,78 104,56"
+                android:strokeWidth="9"
+                android:strokeLineCap="round"
+                android:strokeAlpha="1">
+                <aapt:attr name="android:strokeColor">
+                    <gradient
+                        android:startX="0"
+                        android:endX="100"
+                        android:type="linear">
+                        <item android:color="#5B6CFF" android:offset="0" />
+                        <item android:color="#A55BFF" android:offset="0.45" />
+                        <item android:color="#FF5FA2" android:offset="0.75" />
+                        <item android:color="#FFB04A" android:offset="1" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+            <path
+                android:pathData="M-4,80C16,56 34,56 50,74S82,92 104,70"
+                android:strokeWidth="7"
+                android:strokeLineCap="round"
+                android:strokeAlpha="0.6">
+                <aapt:attr name="android:strokeColor">
+                    <gradient
+                        android:startX="0"
+                        android:endX="100"
+                        android:type="linear">
+                        <item android:color="#5B6CFF" android:offset="0" />
+                        <item android:color="#A55BFF" android:offset="0.45" />
+                        <item android:color="#FF5FA2" android:offset="0.75" />
+                        <item android:color="#FFB04A" android:offset="1" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+            <path
+                android:pathData="M23.0,44.0L23.0,56.0"
+                android:strokeColor="#0A0F3C"
+                android:strokeWidth="8.4"
+                android:strokeLineCap="round"
+                android:strokeAlpha="0.5" />
+            <path
+                android:pathData="M32.0,37.0L32.0,63.0"
+                android:strokeColor="#0A0F3C"
+                android:strokeWidth="8.4"
+                android:strokeLineCap="round"
+                android:strokeAlpha="0.5" />
+            <path
+                android:pathData="M41.0,30.0L41.0,70.0"
+                android:strokeColor="#0A0F3C"
+                android:strokeWidth="8.4"
+                android:strokeLineCap="round"
+                android:strokeAlpha="0.5" />
+            <path
+                android:pathData="M50.0,35.0L50.0,65.0"
+                android:strokeColor="#0A0F3C"
+                android:strokeWidth="8.4"
+                android:strokeLineCap="round"
+                android:strokeAlpha="0.5" />
+            <path
+                android:pathData="M59.0,40.0L59.0,60.0"
+                android:strokeColor="#0A0F3C"
+                android:strokeWidth="8.4"
+                android:strokeLineCap="round"
+                android:strokeAlpha="0.5" />
+            <path
+                android:pathData="M68.0,35.0L68.0,65.0"
+                android:strokeColor="#0A0F3C"
+                android:strokeWidth="8.4"
+                android:strokeLineCap="round"
+                android:strokeAlpha="0.5" />
+            <path
+                android:pathData="M77.0,43.0L77.0,57.0"
+                android:strokeColor="#0A0F3C"
+                android:strokeWidth="8.4"
+                android:strokeLineCap="round"
+                android:strokeAlpha="0.5" />
+            <path
+                android:pathData="M23.0,44.0L23.0,56.0"
+                android:strokeColor="#FFFFFF"
+                android:strokeWidth="5.6"
+                android:strokeLineCap="round" />
+            <path
+                android:pathData="M32.0,37.0L32.0,63.0"
+                android:strokeColor="#FFFFFF"
+                android:strokeWidth="5.6"
+                android:strokeLineCap="round" />
+            <path
+                android:pathData="M41.0,30.0L41.0,70.0"
+                android:strokeColor="#FFFFFF"
+                android:strokeWidth="5.6"
+                android:strokeLineCap="round" />
+            <path
+                android:pathData="M50.0,35.0L50.0,65.0"
+                android:strokeColor="#FFFFFF"
+                android:strokeWidth="5.6"
+                android:strokeLineCap="round" />
+            <path
+                android:pathData="M59.0,40.0L59.0,60.0"
+                android:strokeColor="#FFFFFF"
+                android:strokeWidth="5.6"
+                android:strokeLineCap="round" />
+            <path
+                android:pathData="M68.0,35.0L68.0,65.0"
+                android:strokeColor="#FFFFFF"
+                android:strokeWidth="5.6"
+                android:strokeLineCap="round" />
+            <path
+                android:pathData="M77.0,43.0L77.0,57.0"
+                android:strokeColor="#FFFFFF"
+                android:strokeWidth="5.6"
+                android:strokeLineCap="round" />
+        </group>
+        <path
+            android:pathData="M5.5,50a44.5,44.5 0 1,0 89,0a44.5,44.5 0 1,0 -89,0Z"
+            android:strokeWidth="3">
+            <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:startX="0"
+                    android:endX="100"
+                    android:type="linear">
+                    <item android:color="#5B6CFF" android:offset="0" />
+                    <item android:color="#A55BFF" android:offset="0.45" />
+                    <item android:color="#FF5FA2" android:offset="0.75" />
+                    <item android:color="#FFB04A" android:offset="1" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+</vector>

@@ -1,0 +1,3 @@
+# Files that still write a radius or a font size as a number.
+# Each screen change moves a file onto Radii and AppText and then removes its line here.
+# LiteralScanTest fails on a file that is not listed, and on a listed file with no literal left.
