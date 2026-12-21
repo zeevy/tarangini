@@ -27,6 +27,7 @@ import com.siliconcircuits.tarangini.core.domain.library.SongAddresses
 import com.siliconcircuits.tarangini.core.domain.library.SongLookup
 import com.siliconcircuits.tarangini.core.domain.model.PlaybackError
 import com.siliconcircuits.tarangini.core.domain.playback.NowPlayingCards
+import com.siliconcircuits.tarangini.core.domain.playback.PlayCountSettings
 import com.siliconcircuits.tarangini.core.domain.playback.ResumeStore
 import com.siliconcircuits.tarangini.core.domain.repository.EqualizerRepository
 import com.siliconcircuits.tarangini.core.domain.repository.FavouriteRepository
@@ -165,6 +166,8 @@ internal class PlaybackService : MediaLibraryService() {
         fun fadeSettings(): FadeSettings
 
         fun carLoudnessSettings(): CarLoudnessSettings
+
+        fun playCountSettings(): PlayCountSettings
     }
 
     /** What the service needs to play the files of the storage sources, such as a cloud storage. */

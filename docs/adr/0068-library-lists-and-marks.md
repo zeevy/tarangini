@@ -22,3 +22,4 @@ A song counted as played after 10 seconds, so a song skipped after a short liste
 
 - A song shorter than about 3 seconds still counts once fully heard, because 20% of it is under the 10 second rule that no longer applies when the length is known.
 - Add to queue reads the whole list, at most what `PagedList` reads for the screen; a very long folder appends through `QueueLoader` in parts (since ADR 0080 through `QueueCommands`).
+- Since 21 Dec 2026 (D154) the 20% rule is gone: the person picks a time; see `0095-play-count-time.md`.

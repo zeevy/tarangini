@@ -21,10 +21,12 @@ import com.siliconcircuits.tarangini.core.domain.model.Look
 import com.siliconcircuits.tarangini.core.domain.model.Page
 import com.siliconcircuits.tarangini.core.domain.model.ScanSettings
 import com.siliconcircuits.tarangini.core.domain.model.SongSort
+import com.siliconcircuits.tarangini.core.domain.playback.PlayCountTime
 import com.siliconcircuits.tarangini.core.testing.settings.FakeCarLoudnessSettings
 import com.siliconcircuits.tarangini.core.testing.settings.FakeDownloadSettings
 import com.siliconcircuits.tarangini.core.testing.settings.FakeEqualizerRepository
 import com.siliconcircuits.tarangini.core.testing.settings.FakeFadeSettings
+import com.siliconcircuits.tarangini.core.testing.settings.FakePlayCountSettings
 import com.siliconcircuits.tarangini.core.testing.settings.FakeSettingsRepository
 import com.siliconcircuits.tarangini.core.testing.settings.FakeThemeSettings
 import java.io.ByteArrayInputStream
@@ -60,7 +62,8 @@ class DefaultBackupFilesTest {
     private val equalizer = FakeEqualizerRepository()
     private val downloads = FakeDownloadSettings()
     private val carLoudness = FakeCarLoudnessSettings()
-    private val choices = BackupChoices(settings, theme, fade, equalizer, downloads, carLoudness)
+    private val playCount = FakePlayCountSettings()
+    private val choices = BackupChoices(settings, theme, fade, equalizer, downloads, carLoudness, playCount)
     private val sources = BackupSources(database.backupDao(), playlists, choices)
     private val files = DefaultBackupFiles(context, sources, { 1_000L }, Dispatchers.Unconfined)
     private val copies = DefaultBackupCopy(sources, { 1_000L }, Dispatchers.Unconfined)
@@ -199,6 +202,7 @@ class DefaultBackupFilesTest {
         theme.setFullScreen(true)
         fade.setFadeMs(500)
         carLoudness.setCarLoudness(CarLoudness.LOUDEST)
+        playCount.setPlayCountTime(PlayCountTime.FULL)
         equalizer.save(own)
         downloads.setWifiOnly(false)
         downloads.setKeepPlayed(false)
@@ -208,6 +212,7 @@ class DefaultBackupFilesTest {
         theme.setFullScreen(false)
         fade.setFadeMs(3_000)
         carLoudness.setCarLoudness(CarLoudness.NORMAL)
+        playCount.setPlayCountTime(PlayCountTime.SECONDS_5)
         equalizer.save(EqualizerSettings())
         downloads.setWifiOnly(true)
         downloads.setKeepPlayed(true)
@@ -219,6 +224,7 @@ class DefaultBackupFilesTest {
         assertTrue(theme.fullScreen().first())
         assertEquals(500, fade.fadeMs().first())
         assertEquals(CarLoudness.LOUDEST, carLoudness.carLoudness().first())
+        assertEquals(PlayCountTime.FULL, playCount.playCountTime().first())
         assertEquals(own, equalizer.settings().first())
         assertFalse(downloads.wifiOnly().first())
         assertFalse(downloads.keepPlayed().first())

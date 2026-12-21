@@ -6,6 +6,7 @@
 
 package com.siliconcircuits.tarangini.core.playback.player
 
+import com.siliconcircuits.tarangini.core.domain.playback.PlayCountTime
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.test.TestScope
@@ -19,7 +20,13 @@ import org.junit.Test
 class CountPlaysTest {
     private val counted = mutableListOf<String>()
 
-    private fun TestScope.counter() = CountPlays(backgroundScope) { counted += it }
+    private var time = PlayCountTime.SECONDS_10
+
+    // How far the clock is ahead of the timer, as when the steps of the count run late.
+    private var late = 0L
+
+    private fun TestScope.counter(length: () -> Long? = { null }, speed: () -> Float = { 1f }) =
+        CountPlays(backgroundScope, length, { time }, speed, { testScheduler.currentTime + late }) { counted += it }
 
     private fun TestScope.hear(ms: Long) {
         advanceTimeBy(ms)
@@ -41,12 +48,13 @@ class CountPlaysTest {
     }
 
     @Test
-    fun `a song of known length counts once 20 percent of it was heard`() = runTest {
-        val counter = CountPlays(backgroundScope, lengthMs = { 200_000L }) { counted += it }
+    fun `a song counts once the picked time of it was heard`() = runTest {
+        time = PlayCountTime.SECONDS_30
+        val counter = counter(length = { 200_000L })
         counter.itemStarted("one")
         counter.playing(true)
 
-        hear(39_000)
+        hear(29_000)
         val early = counted.toList()
         hear(2_000)
 
@@ -57,13 +65,14 @@ class CountPlaysTest {
     @Test
     fun `a jump forward adds no time, only sound heard counts`() = runTest {
         // The counter never reads the position: a jump to the end of the song changes nothing here.
-        val counter = CountPlays(backgroundScope, lengthMs = { 200_000L }) { counted += it }
+        time = PlayCountTime.SECONDS_30
+        val counter = counter(length = { 200_000L })
         counter.itemStarted("one")
         counter.playing(true)
-        hear(15_000)
+        hear(10_000)
         counter.playing(false)
         counter.playing(true)
-        hear(15_000)
+        hear(10_000)
 
         assertEquals(emptyList<String>(), counted)
         hear(10_000)
@@ -71,16 +80,17 @@ class CountPlaysTest {
     }
 
     @Test
-    fun `a length told after the start is used, and an unknown length needs ten seconds`() = runTest {
+    fun `a length told after the start is used`() = runTest {
+        time = PlayCountTime.FULL
         var length: Long? = null
-        val counter = CountPlays(backgroundScope, lengthMs = { length }) { counted += it }
+        val counter = counter(length = { length })
         counter.itemStarted("one")
         counter.playing(true)
         hear(5_000)
-        length = 100_000
-        hear(10_000)
+        length = 20_000
+        hear(12_000)
         val early = counted.toList()
-        hear(6_000)
+        hear(2_000)
 
         assertEquals(emptyList<String>(), early)
         assertEquals(listOf("one"), counted)
@@ -136,7 +146,7 @@ class CountPlaysTest {
     @Test
     fun `a pause in the moment a song counts does not lose the play`() = runTest {
         lateinit var counter: CountPlays
-        counter = CountPlays(backgroundScope) {
+        counter = CountPlays(backgroundScope, neededTime = { time }, now = { testScheduler.currentTime }) {
             counter.playing(false)
             delay(50)
             counted += it
@@ -187,6 +197,77 @@ class CountPlaysTest {
 
         counter.sought(toMs = 30_000)
         hear(60_000)
+
+        assertEquals(listOf("one"), counted)
+    }
+
+    @Test
+    fun `a song shorter than the picked time counts near its end`() = runTest {
+        time = PlayCountTime.SECONDS_60
+        val counter = counter(length = { 30_000L })
+        counter.itemStarted("one")
+        counter.playing(true)
+
+        hear(27_000)
+        val early = counted.toList()
+        hear(2_000)
+
+        assertEquals(emptyList<String>(), early)
+        assertEquals(listOf("one"), counted)
+    }
+
+    @Test
+    fun `the full song counts just before the song ends, also with a length that is no whole second`() = runTest {
+        time = PlayCountTime.FULL
+        val counter = counter(length = { 200_400L })
+        counter.itemStarted("one")
+        counter.playing(true)
+
+        hear(197_000)
+        val early = counted.toList()
+        hear(3_000)
+
+        assertEquals(emptyList<String>(), early)
+        assertEquals(listOf("one"), counted)
+    }
+
+    @Test
+    fun `at double speed the song is heard in half the time`() = runTest {
+        time = PlayCountTime.FULL
+        val counter = counter(length = { 100_000L }, speed = { 2f })
+        counter.itemStarted("one")
+        counter.playing(true)
+
+        hear(50_000)
+
+        assertEquals(listOf("one"), counted)
+    }
+
+    @Test
+    fun `a time picked while the song plays is used for it`() = runTest {
+        time = PlayCountTime.SECONDS_60
+        val counter = counter(length = { 200_000L })
+        counter.itemStarted("one")
+        counter.playing(true)
+        hear(8_000)
+
+        time = PlayCountTime.SECONDS_5
+        hear(1_000)
+
+        assertEquals(listOf("one"), counted)
+    }
+
+    @Test
+    fun `a count whose steps run late still counts the full song`() = runTest {
+        time = PlayCountTime.FULL
+        val counter = counter(length = { 200_000L })
+        counter.itemStarted("one")
+        counter.playing(true)
+        hear(100_000)
+
+        // The timer is 5 seconds behind the clock by now.
+        late = 5_000
+        hear(93_500)
 
         assertEquals(listOf("one"), counted)
     }

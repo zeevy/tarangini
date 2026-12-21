@@ -8,6 +8,7 @@ package com.siliconcircuits.tarangini.feature.settings
 
 import com.siliconcircuits.tarangini.core.domain.audio.CarLoudnessSettings
 import com.siliconcircuits.tarangini.core.domain.audio.FadeSettings
+import com.siliconcircuits.tarangini.core.domain.playback.PlayCountSettings
 import com.siliconcircuits.tarangini.core.domain.repository.EqualizerRepository
 import javax.inject.Inject
 
@@ -16,4 +17,5 @@ internal class SoundSettings @Inject constructor(
     val equalizer: EqualizerRepository,
     val fade: FadeSettings,
     val carLoudness: CarLoudnessSettings,
+    val playCount: PlayCountSettings,
 )

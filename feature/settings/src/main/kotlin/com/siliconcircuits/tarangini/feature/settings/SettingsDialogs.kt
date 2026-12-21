@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import com.siliconcircuits.tarangini.core.domain.audio.CarLoudness
+import com.siliconcircuits.tarangini.core.domain.playback.PlayCountTime
 import com.siliconcircuits.tarangini.core.ui.component.ChoiceOption
 import com.siliconcircuits.tarangini.core.ui.component.ChoiceSheet
 import com.siliconcircuits.tarangini.core.ui.component.DialogAction
@@ -102,6 +103,16 @@ internal fun CarLoudnessDialog(loudness: CarLoudness, onPick: (CarLoudness) -> U
         onPick = onPick,
         onDismiss = onDismiss,
     )
+
+/** How much of a song must be heard before it counts as played. */
+@Composable
+internal fun PlayCountDialog(time: PlayCountTime, onPick: (PlayCountTime) -> Unit, onDismiss: () -> Unit) = ChoiceSheet(
+    title = stringResource(R.string.settings_play_count),
+    options = PlayCountTime.entries.map { ChoiceOption(it, playCountLabel(it)) },
+    selected = time,
+    onPick = onPick,
+    onDismiss = onDismiss,
+)
 
 /** The history cannot be brought back, so clearing it asks first. */
 @Composable

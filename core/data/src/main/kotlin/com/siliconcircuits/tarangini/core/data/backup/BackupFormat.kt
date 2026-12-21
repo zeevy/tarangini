@@ -11,6 +11,7 @@ import com.siliconcircuits.tarangini.core.domain.audio.EqualizerSettings
 import com.siliconcircuits.tarangini.core.domain.model.Look
 import com.siliconcircuits.tarangini.core.domain.model.SongSort
 import com.siliconcircuits.tarangini.core.domain.model.checkPlaylistName
+import com.siliconcircuits.tarangini.core.domain.playback.PlayCountTime
 import com.siliconcircuits.tarangini.core.domain.text.isDirectionMark
 import org.json.JSONArray
 import org.json.JSONException
@@ -42,6 +43,7 @@ internal data class BackupSettings(
     val keepPlayed: Boolean? = null,
     val equalizer: EqualizerSettings? = null,
     val carLoudness: CarLoudness? = null,
+    val playCountTime: PlayCountTime? = null,
 )
 
 /** A playlist in a backup: its name and its songs in its order. */
