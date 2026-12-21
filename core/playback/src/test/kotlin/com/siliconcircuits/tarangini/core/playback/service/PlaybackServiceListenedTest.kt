@@ -18,6 +18,8 @@ import androidx.media3.session.MediaSession
 import com.siliconcircuits.tarangini.core.domain.storage.StorageAddress
 import com.siliconcircuits.tarangini.core.playback.TestPlaybackApp
 import com.siliconcircuits.tarangini.core.testing.storage.FakeStorageSource
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 import java.time.Duration
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -35,11 +37,24 @@ import org.robolectric.annotation.Config
 @Config(application = TestPlaybackApp::class)
 class PlaybackServiceListenedTest {
     private val app = RuntimeEnvironment.getApplication() as TestPlaybackApp
-    private val bytes = javaClass.getResourceAsStream("/gapless/with-delay-header-1.mp3")!!.use { it.readBytes() }
-    private val address = StorageAddress("s3", "a.mp3").uri
+    private val address = StorageAddress("s3", "a.wav").uri
 
     init {
-        app.storageSources += FakeStorageSource(id = "s3").apply { put("a.mp3", bytes) }
+        app.storageSources += FakeStorageSource(id = "s3").apply { put("a.wav", silence()) }
+    }
+
+    /**
+     * A silent song that is longer than the test listens. A short song on repeat starts again a
+     * different number of times on each machine, and every new start writes the time heard.
+     */
+    private fun silence(): ByteArray {
+        val data = SONG_SECONDS * BYTES_PER_SECOND
+        val wav = ByteBuffer.allocate(WAV_HEADER + data).order(ByteOrder.LITTLE_ENDIAN)
+        wav.put("RIFF".toByteArray()).putInt(WAV_HEADER - 8 + data).put("WAVEfmt ".toByteArray())
+        // PCM, one channel, 16 bit.
+        wav.putInt(16).putShort(1).putShort(1).putInt(BYTES_PER_SECOND / 2).putInt(BYTES_PER_SECOND)
+        wav.putShort(2).putShort(16).put("data".toByteArray()).putInt(data)
+        return wav.array()
     }
 
     private fun runUntil(done: () -> Boolean) {
@@ -71,7 +86,6 @@ class PlaybackServiceListenedTest {
         // The service must end even when a check fails, or the tests after this one cannot start theirs.
         try {
             val player = service.get().player()
-            player.repeatMode = Player.REPEAT_MODE_ONE
             player.setMediaItem(MediaItem.Builder().setMediaId(address).setUri(address).build())
             player.prepare()
             player.play()
@@ -93,5 +107,8 @@ class PlaybackServiceListenedTest {
         const val STEP_MS = 100L
         const val SLEEP_MS = 10L
         const val TRIES = 2_000
+        const val SONG_SECONDS = 30
+        const val BYTES_PER_SECOND = 16_000
+        const val WAV_HEADER = 44
     }
 }
