@@ -14,7 +14,6 @@ import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaLibraryService
 import androidx.media3.session.MediaSession
-import androidx.media3.session.SessionError
 import com.siliconcircuits.tarangini.core.domain.audio.CarLoudnessSettings
 import com.siliconcircuits.tarangini.core.domain.audio.FadeSettings
 import com.siliconcircuits.tarangini.core.domain.diagnostics.UsageLog
@@ -26,9 +25,7 @@ import com.siliconcircuits.tarangini.core.domain.library.AudioAccess
 import com.siliconcircuits.tarangini.core.domain.library.LibraryLetters
 import com.siliconcircuits.tarangini.core.domain.library.SongAddresses
 import com.siliconcircuits.tarangini.core.domain.library.SongLookup
-import com.siliconcircuits.tarangini.core.domain.model.Page
 import com.siliconcircuits.tarangini.core.domain.model.PlaybackError
-import com.siliconcircuits.tarangini.core.domain.model.SongSort
 import com.siliconcircuits.tarangini.core.domain.playback.NowPlayingCards
 import com.siliconcircuits.tarangini.core.domain.playback.ResumeStore
 import com.siliconcircuits.tarangini.core.domain.repository.EqualizerRepository
@@ -76,7 +73,6 @@ import com.siliconcircuits.tarangini.core.playback.session.CallerAccess
 import com.siliconcircuits.tarangini.core.playback.session.CallerPolicy
 import com.siliconcircuits.tarangini.core.playback.session.CarLibrary
 import com.siliconcircuits.tarangini.core.playback.session.CarPlay
-import com.siliconcircuits.tarangini.core.playback.session.CarProblems
 import com.siliconcircuits.tarangini.core.playback.session.CarWithController
 import com.siliconcircuits.tarangini.core.playback.session.CertificateCallers
 import com.siliconcircuits.tarangini.core.playback.session.LikeGesture
@@ -123,10 +119,16 @@ internal class PlaybackService : MediaLibraryService() {
     private var nothingToPlay: NothingToPlayText<MediaSession.ControllerInfo>? = null
 
     /** Who may connect to the session, and how far. Made once the service has its package manager. */
-    private val callers by lazy { CallerPolicy(packageName, Process.myUid(), CertificateCallers(packageManager)) }
+    // The callback keeps this policy, so its package manager is the one of the application, not of the service.
+    private val callers by lazy {
+        CallerPolicy(packageName, Process.myUid(), CertificateCallers(applicationContext.packageManager))
+    }
+
+    // What the session and its callback hold of this service. Cut when the service ends.
+    private val link = ServiceLink(this)
 
     // The Like gesture counts only while an Android Auto controller is on the session and the car is projecting.
-    private val carForGesture = CarWithController { androidAutoOn(session, callers) }
+    private val carForGesture = link.carWithController()
 
     /** The usage log, which keeps events only in the debug build. */
     interface DiagnosticsDependencies {
@@ -225,8 +227,9 @@ internal class PlaybackService : MediaLibraryService() {
         val sound = LastSound()
         val sounds = SoundProcessors()
         val fade = CrossfadePlan(app.crossfadeLength())
+        // The player lives as long as the session, which can outlive the service, so it gets the application.
         val player = createPlayer(
-            this,
+            applicationContext,
             sound,
             sounds.inOrder,
             { item, gain -> sounds.equalizer.songStarts(item.genreKeys(), gain) },
@@ -255,9 +258,9 @@ internal class PlaybackService : MediaLibraryService() {
                 tree,
                 search,
                 CarPlay(app.playbackScope(), tree, search, app.songAddresses(), app.songLookup(), resume::resumption),
-                carProblems(app.audioAccess(), app.libraryRepository()),
+                link.carProblems(applicationContext, app.audioAccess(), app.libraryRepository()),
             ),
-            spokenDone = ::spokenDone,
+            spokenDone = link::spokenDone,
             texts = texts::addTo,
             resumption = resume::resumption,
         )
@@ -266,8 +269,9 @@ internal class PlaybackService : MediaLibraryService() {
         val session = builder.apply { openAppIntent()?.let(::setSessionActivity) }.build()
         this.session = session.also { nothingToPlay = it.addNothingToPlayText(player, app.playbackScope()) }
         this.resume = resume.also { it.start() }
-        val heart = favouriteButton(this, app.playbackScope(), app.favouriteRepository(), app.songLookup())
-        buttons = session.showButtons(this, callback, heart)
+        val heart =
+            favouriteButton(applicationContext, app.playbackScope(), app.favouriteRepository(), app.songLookup())
+        buttons = session.showButtons(applicationContext, callback, heart)
         // Int.MAX_VALUE as the number of rows means "not known": the car reads the list again and counts itself.
         notices = LibraryChangeNotices(
             app.libraryRepository(),
@@ -277,6 +281,11 @@ internal class PlaybackService : MediaLibraryService() {
             { listId -> session.notifyChildrenChanged(listId, Int.MAX_VALUE, null) },
             session.accessReturn(app.audioAccess()),
         ).also(LibraryChangeNotices::start)
+    }
+
+    /** Tells the car the lists again, once the audio permission it was refused for is back. */
+    fun accessRefused() {
+        notices?.accessRefused()
     }
 
     private fun carTree(app: Dependencies, items: BrowseItems) = BrowseTree(
@@ -299,32 +308,12 @@ internal class PlaybackService : MediaLibraryService() {
         setLibraryErrorReplicationMode(MediaLibrarySession.LIBRARY_ERROR_REPLICATION_MODE_FATAL)
 
     /**
-     * The texts the car shows while it has nothing to list. A problem that needs the phone says so,
-     * and says to do it when it is safe.
-     */
-    // The error of a session is API of Media3 that may still change.
-    @OptIn(UnstableApi::class)
-    private fun carProblems(access: AudioAccess, library: LibraryRepository) = CarProblems(
-        noAccess = {
-            val text = getString(R.string.car_allow_audio)
-            // This is the one kind of error Media3 shows in the car for a list.
-            SessionError(SessionError.ERROR_SESSION_AUTHENTICATION_EXPIRED, text).takeUnless { access.isAllowed() }
-                // The car asks again only when it is told, so the lists are told once the permission is back.
-                ?.also { notices?.accessRefused() }
-        },
-        noSongs = {
-            val none = library.songs(SongSort.TITLE, Page(1)).isEmpty()
-            SessionError(SessionError.INFO_CANCELLED, getString(R.string.car_no_songs)).takeIf { none }
-        },
-    )
-
-    /**
      * Ends a spoken request. With a queue found, playback starts here, once the queue is in the player:
      * a caller that sends "play" itself would also start the old queue when nothing was found. With
      * nothing found, the caller that asked gets the reason as text through [NothingToPlayText], so the
      * driver reads it and does not wait in silence.
      */
-    private fun spokenDone(session: MediaSession, caller: MediaSession.ControllerInfo, missing: NothingToPlay?) {
+    fun spokenDone(session: MediaSession, caller: MediaSession.ControllerInfo, missing: NothingToPlay?) {
         val text = when (missing) {
             null -> null
             NothingToPlay.NOTHING_FOUND -> R.string.car_nothing_found
@@ -346,9 +335,13 @@ internal class PlaybackService : MediaLibraryService() {
         PendingIntent.getActivity(this, 0, launch, PendingIntent.FLAG_IMMUTABLE)
     }
 
+    /** True while a controller of Android Auto that the car may use is on the session. */
+    fun isAndroidAutoOn(): Boolean = androidAutoOn(session, callers)
+
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaLibrarySession? = session
 
     override fun onDestroy() {
+        link.cut()
         soundSettings?.cancel()
         soundSettings = null
         crossfade?.end()
