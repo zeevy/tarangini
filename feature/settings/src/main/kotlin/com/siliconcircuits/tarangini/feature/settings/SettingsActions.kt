@@ -8,6 +8,7 @@ package com.siliconcircuits.tarangini.feature.settings
 
 import com.siliconcircuits.tarangini.core.domain.audio.CarLoudness
 import com.siliconcircuits.tarangini.core.domain.model.Look
+import com.siliconcircuits.tarangini.core.domain.playback.PlayCountTime
 
 /** What the person can do on the Settings screen. */
 internal class SettingsActions(
@@ -23,4 +24,5 @@ internal class SettingsActions(
     val onSetCarLoudness: (CarLoudness) -> Unit = {},
     val onOpenLicences: () -> Unit = {},
     val onOpenCarMode: () -> Unit = {},
+    val onSetPlayCountTime: (PlayCountTime) -> Unit = {},
 )

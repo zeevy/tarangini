@@ -133,8 +133,9 @@ private fun LoadedSettings(
             onClearHistory = viewModel::clearHistory,
             onSetLevelling = viewModel::setLevelling,
             onSetFadeMs = viewModel::setFadeMs,
-            onSetCarLoudness = viewModel::setCarLoudness,
+            onSetCarLoudness = { picked -> viewModel.changeSound { carLoudness.setCarLoudness(picked) } },
             onOpenLicences = onOpenLicences,
+            onSetPlayCountTime = { time -> viewModel.changeSound { playCount.setPlayCountTime(time) } },
         )
     }
     SettingsContent(

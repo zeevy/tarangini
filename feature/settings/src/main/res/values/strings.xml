@@ -134,4 +134,7 @@
     <string name="settings_home_appearance">Theme: %1$s, colour, full screen</string>
     <string name="settings_home_data">Backup, restore, clear history</string>
     <string name="settings_home_about">Privacy, licences, version %1$s</string>
+    <string name="settings_play_count">Count a song as played after</string>
+    <string name="settings_play_count_text">For Recent and Most played. A shorter song counts at its end.</string>
+    <string name="settings_play_count_full">Full song</string>
 </resources>

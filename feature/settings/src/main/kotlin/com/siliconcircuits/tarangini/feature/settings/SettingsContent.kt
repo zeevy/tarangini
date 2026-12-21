@@ -26,6 +26,7 @@ import com.siliconcircuits.tarangini.core.domain.library.ScanFailure
 import com.siliconcircuits.tarangini.core.domain.library.ScanOutcome
 import com.siliconcircuits.tarangini.core.domain.library.ScanState
 import com.siliconcircuits.tarangini.core.domain.model.Look
+import com.siliconcircuits.tarangini.core.domain.playback.PlayCountTime
 import com.siliconcircuits.tarangini.core.ui.component.SettingsSection
 import com.siliconcircuits.tarangini.core.ui.theme.Spacing
 
@@ -71,6 +72,8 @@ internal fun SettingsContent(
         SettingsDialog.FADE -> FadeDialog(state.fadeMs, actions.onSetFadeMs, close)
 
         SettingsDialog.CAR_LOUDNESS -> CarLoudnessDialog(state.carLoudness, actions.onSetCarLoudness, close)
+
+        SettingsDialog.PLAY_COUNT -> PlayCountDialog(state.playCountTime, actions.onSetPlayCountTime, close)
 
         SettingsDialog.CLEAR_HISTORY -> ClearHistoryDialog(actions.onClearHistory, close)
 
@@ -154,6 +157,13 @@ internal fun carLoudnessLabel(loudness: CarLoudness): String = when (loudness) {
     CarLoudness.NORMAL -> stringResource(R.string.settings_car_loudness_normal)
     CarLoudness.LOUDER -> stringResource(R.string.settings_car_loudness_louder)
     CarLoudness.LOUDEST -> stringResource(R.string.settings_car_loudness_loudest)
+}
+
+/** The play count time as a person reads it: "5 seconds" or "Full song". */
+@Composable
+internal fun playCountLabel(time: PlayCountTime): String {
+    val seconds = time.seconds ?: return stringResource(R.string.settings_play_count_full)
+    return pluralStringResource(R.plurals.settings_seconds, seconds, seconds)
 }
 
 /** The fade time as a person reads it: "Off", "0.5 seconds" or "2 seconds". */

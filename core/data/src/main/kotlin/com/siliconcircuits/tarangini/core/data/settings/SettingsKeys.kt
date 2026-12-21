@@ -53,6 +53,9 @@ internal object SettingsKeys {
     /** True while the system bars are hidden in the whole app. No value counts as false. */
     val FULL_SCREEN = booleanPreferencesKey("full_screen")
 
+    /** How much of a song must be heard to count as played: the name of a `PlayCountTime`. */
+    val PLAY_COUNT_TIME = stringPreferencesKey("play_count_time")
+
     /** Files shorter than this many seconds are left out of the library. */
     val MIN_TRACK_SECONDS = intPreferencesKey("min_track_seconds")
 

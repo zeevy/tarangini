@@ -59,7 +59,8 @@ internal fun ThemeCard(state: SettingsUiState, actions: SettingsActions) {
 }
 
 /**
- * The Playback group: volume levelling, the fade time, the loudness in the car and car mode. Playback
+ * The Playback group: volume levelling, the fade time, the loudness in the car,
+ * when a song counts as played and car mode. Playback
  * is always gapless, so it has no switch.
  */
 @Composable
@@ -82,6 +83,12 @@ internal fun PlaybackCard(state: SettingsUiState, actions: SettingsActions, onOp
             note = stringResource(R.string.settings_car_loudness_text),
             onClick = { onOpen(SettingsDialog.CAR_LOUDNESS) },
             value = carLoudnessLabel(state.carLoudness),
+        )
+        SettingsRow(
+            title = stringResource(R.string.settings_play_count),
+            note = stringResource(R.string.settings_play_count_text),
+            onClick = { onOpen(SettingsDialog.PLAY_COUNT) },
+            value = playCountLabel(state.playCountTime),
         )
         SettingsRow(
             title = stringResource(CoreUiR.string.action_car_mode),

@@ -21,6 +21,7 @@ import com.siliconcircuits.tarangini.core.domain.library.LibraryLetters
 import com.siliconcircuits.tarangini.core.domain.library.SongAddresses
 import com.siliconcircuits.tarangini.core.domain.library.SongLookup
 import com.siliconcircuits.tarangini.core.domain.playback.NowPlayingCards
+import com.siliconcircuits.tarangini.core.domain.playback.PlayCountSettings
 import com.siliconcircuits.tarangini.core.domain.playback.ResumeStore
 import com.siliconcircuits.tarangini.core.domain.repository.EqualizerRepository
 import com.siliconcircuits.tarangini.core.domain.repository.FavouriteRepository
@@ -59,6 +60,7 @@ import com.siliconcircuits.tarangini.core.testing.settings.FakeCarLoudnessSettin
 import com.siliconcircuits.tarangini.core.testing.settings.FakeDownloadSettings
 import com.siliconcircuits.tarangini.core.testing.settings.FakeEqualizerRepository
 import com.siliconcircuits.tarangini.core.testing.settings.FakeFadeSettings
+import com.siliconcircuits.tarangini.core.testing.settings.FakePlayCountSettings
 import com.siliconcircuits.tarangini.core.testing.station.FakeStationStreams
 import com.siliconcircuits.tarangini.core.testing.stats.FakeDataCounter
 import dagger.hilt.internal.GeneratedComponent
@@ -182,6 +184,8 @@ internal class TestPlaybackApp :
 
         // No fade, so the service tests see each command at once.
         override fun fadeSettings(): FadeSettings = FakeFadeSettings(fadeMs = 0)
+
+        override fun playCountSettings(): PlayCountSettings = FakePlayCountSettings()
 
         override fun carLoudnessSettings(): CarLoudnessSettings = FakeCarLoudnessSettings()
 

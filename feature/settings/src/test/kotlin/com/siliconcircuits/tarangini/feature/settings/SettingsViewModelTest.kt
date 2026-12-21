@@ -14,6 +14,7 @@ import com.siliconcircuits.tarangini.core.domain.library.ScanState
 import com.siliconcircuits.tarangini.core.domain.library.SourceStats
 import com.siliconcircuits.tarangini.core.domain.model.Look
 import com.siliconcircuits.tarangini.core.domain.model.ScanSettings
+import com.siliconcircuits.tarangini.core.domain.playback.PlayCountTime
 import com.siliconcircuits.tarangini.core.testing.MainDispatcherRule
 import com.siliconcircuits.tarangini.core.testing.library.FakeLibraryScanner
 import com.siliconcircuits.tarangini.core.testing.library.FakeLibraryStats
@@ -21,6 +22,7 @@ import com.siliconcircuits.tarangini.core.testing.library.FakePlayHistory
 import com.siliconcircuits.tarangini.core.testing.settings.FakeCarLoudnessSettings
 import com.siliconcircuits.tarangini.core.testing.settings.FakeEqualizerRepository
 import com.siliconcircuits.tarangini.core.testing.settings.FakeFadeSettings
+import com.siliconcircuits.tarangini.core.testing.settings.FakePlayCountSettings
 import com.siliconcircuits.tarangini.core.testing.settings.FakeSettingsRepository
 import com.siliconcircuits.tarangini.core.testing.settings.FakeThemeSettings
 import kotlinx.coroutines.flow.collect
@@ -46,12 +48,13 @@ class SettingsViewModelTest {
     private val equalizer = FakeEqualizerRepository()
     private val theme = FakeThemeSettings()
     private val carLoudness = FakeCarLoudnessSettings()
+    private val playCount = FakePlayCountSettings()
 
     private fun TestScope.watched(): SettingsViewModel = SettingsViewModel(
         settings,
         scanner,
         history,
-        SoundSettings(equalizer, fade, carLoudness),
+        SoundSettings(equalizer, fade, carLoudness, playCount),
         theme,
         FakeLibraryStats(),
     ).also { viewModel ->
@@ -189,7 +192,7 @@ class SettingsViewModelTest {
             val viewModel = watched()
             assertEquals(CarLoudness.NORMAL, viewModel.state.value.carLoudness)
 
-            viewModel.setCarLoudness(CarLoudness.LOUDER)
+            viewModel.changeSound { carLoudness.setCarLoudness(CarLoudness.LOUDER) }
             runCurrent()
 
             assertEquals(CarLoudness.LOUDER, carLoudness.saved.value)
@@ -205,5 +208,18 @@ class SettingsViewModelTest {
         runCurrent()
 
         assertEquals(VolumeLevelling.ALBUM, equalizer.saved.value.levelling)
+    }
+
+    @Test
+    fun `the picked play count time is shown and saved`() = runTest {
+        val viewModel = watched()
+        runCurrent()
+        assertEquals(PlayCountTime.SECONDS_30, viewModel.state.value.playCountTime)
+
+        viewModel.changeSound { playCount.setPlayCountTime(PlayCountTime.FULL) }
+        runCurrent()
+
+        assertEquals(PlayCountTime.FULL, playCount.saved.value)
+        assertEquals(PlayCountTime.FULL, viewModel.state.value.playCountTime)
     }
 }

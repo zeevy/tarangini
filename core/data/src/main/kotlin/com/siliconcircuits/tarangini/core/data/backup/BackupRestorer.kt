@@ -12,6 +12,7 @@ import com.siliconcircuits.tarangini.core.domain.audio.CarLoudnessSettings
 import com.siliconcircuits.tarangini.core.domain.audio.FadeSettings
 import com.siliconcircuits.tarangini.core.domain.backup.BackupRestore
 import com.siliconcircuits.tarangini.core.domain.download.DownloadSettings
+import com.siliconcircuits.tarangini.core.domain.playback.PlayCountSettings
 import com.siliconcircuits.tarangini.core.domain.repository.EqualizerRepository
 import com.siliconcircuits.tarangini.core.domain.repository.PlaylistRepository
 import com.siliconcircuits.tarangini.core.domain.repository.SettingsRepository
@@ -27,6 +28,7 @@ internal class BackupSources @Inject constructor(
 )
 
 /** Where each choice of the person is saved. */
+@Suppress("LongParameterList") // One entry for each saved choice, so a new choice adds one.
 internal class BackupChoices @Inject constructor(
     val settings: SettingsRepository,
     val theme: ThemeSettings,
@@ -34,6 +36,7 @@ internal class BackupChoices @Inject constructor(
     val equalizer: EqualizerRepository,
     val downloads: DownloadSettings,
     val carLoudness: CarLoudnessSettings,
+    val playCount: PlayCountSettings,
 )
 
 /** What the app holds now, as a backup writes it. */
@@ -62,6 +65,7 @@ private suspend fun BackupChoices.saved(): BackupSettings {
         keepPlayed = downloads.keepPlayed().first(),
         equalizer = equalizer.settings().first(),
         carLoudness = carLoudness.carLoudness().first(),
+        playCountTime = playCount.playCountTime().first(),
     )
 }
 
@@ -147,5 +151,6 @@ internal class BackupRestorer(private val sources: BackupSources) {
         saved.keepPlayed?.let { downloads.setKeepPlayed(it) }
         saved.equalizer?.let { equalizer.save(it) }
         saved.carLoudness?.let { carLoudness.setCarLoudness(it) }
+        saved.playCountTime?.let { playCount.setPlayCountTime(it) }
     }
 }

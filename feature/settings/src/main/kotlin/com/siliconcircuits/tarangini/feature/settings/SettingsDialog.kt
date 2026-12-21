@@ -7,4 +7,4 @@
 package com.siliconcircuits.tarangini.feature.settings
 
 /** The dialog that is open on the Settings screen, if any. */
-internal enum class SettingsDialog { NONE, FOLDERS, MIN_TRACK, FADE, CAR_LOUDNESS, CLEAR_HISTORY, PRIVACY }
+internal enum class SettingsDialog { NONE, FOLDERS, MIN_TRACK, FADE, CAR_LOUDNESS, PLAY_COUNT, CLEAR_HISTORY, PRIVACY }

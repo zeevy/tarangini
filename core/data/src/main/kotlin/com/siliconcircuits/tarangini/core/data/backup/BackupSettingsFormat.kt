@@ -14,6 +14,7 @@ import com.siliconcircuits.tarangini.core.domain.audio.VolumeLevelling
 import com.siliconcircuits.tarangini.core.domain.model.Look
 import com.siliconcircuits.tarangini.core.domain.model.MAX_MIN_TRACK_SECONDS
 import com.siliconcircuits.tarangini.core.domain.model.SongSort
+import com.siliconcircuits.tarangini.core.domain.playback.PlayCountTime
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -34,6 +35,7 @@ internal object BackupSettingsFormat {
         .put("fullScreen", settings.fullScreen)
         .put("fadeMs", settings.fadeMs)
         .put("carLoudness", settings.carLoudness?.name)
+        .put("playCountTime", settings.playCountTime?.name)
         .put("wifiOnly", settings.wifiOnly)
         .put("keepPlayed", settings.keepPlayed)
         .put("equalizer", settings.equalizer?.let(::equalizerJson))
@@ -56,6 +58,7 @@ internal object BackupSettingsFormat {
         fullScreen = switchOf(settings, "fullScreen"),
         fadeMs = settings.optInt("fadeMs", -1).takeIf { it in 0..MAX_FADE_MS },
         carLoudness = CarLoudness.entries.firstOrNull { it.name == settings.optString("carLoudness") },
+        playCountTime = PlayCountTime.entries.firstOrNull { it.name == settings.optString("playCountTime") },
         wifiOnly = switchOf(settings, "wifiOnly"),
         keepPlayed = switchOf(settings, "keepPlayed"),
         equalizer = settings.optJSONObject("equalizer")?.let(::equalizerOf),

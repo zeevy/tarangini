@@ -28,3 +28,4 @@ The app shows a quick way back to what was heard last, and later a "most played"
 - The phone shows recent songs on the Home screen, which is its own piece of work.
 - Recent stations (the last 20) come back with radio.
 - "Clear history" gets its button with the Settings screen.
+- Since 21 Dec 2026 (D154) the person picks the time needed; see `0095-play-count-time.md`.

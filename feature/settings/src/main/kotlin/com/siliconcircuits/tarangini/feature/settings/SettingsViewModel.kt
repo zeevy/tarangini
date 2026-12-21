@@ -18,6 +18,7 @@ import com.siliconcircuits.tarangini.core.domain.library.ScanState
 import com.siliconcircuits.tarangini.core.domain.library.SourceStats
 import com.siliconcircuits.tarangini.core.domain.model.Look
 import com.siliconcircuits.tarangini.core.domain.model.ScanSettings
+import com.siliconcircuits.tarangini.core.domain.playback.PlayCountTime
 import com.siliconcircuits.tarangini.core.domain.repository.PlayHistory
 import com.siliconcircuits.tarangini.core.domain.repository.SettingsRepository
 import com.siliconcircuits.tarangini.core.domain.theme.ThemeSettings
@@ -54,6 +55,7 @@ internal data class SettingsUiState(
     val fullScreen: Boolean = false,
     val carLoudness: CarLoudness = CarLoudness.NORMAL,
     val phoneStats: SourceStats? = null,
+    val playCountTime: PlayCountTime = PlayCountTime.DEFAULT,
 )
 
 /** A thing that happened in Settings and is told with a short message. */
@@ -86,6 +88,7 @@ internal class SettingsViewModel @Inject constructor(
         )
             .combine(sound.fade.fadeMs()) { state, fadeMs -> state.copy(fadeMs = fadeMs) }
             .combine(sound.carLoudness.carLoudness()) { state, picked -> state.copy(carLoudness = picked) }
+            .combine(sound.playCount.playCountTime()) { state, time -> state.copy(playCountTime = time) }
             .combine(theme.dynamicColour()) { state, on -> state.copy(dynamicColour = on) }
             .combine(theme.fullScreen()) { state, on -> state.copy(fullScreen = on) }
             .combine(stats.of(LibraryStats.PHONE)) { state, now -> state.copy(phoneStats = now) }
@@ -105,9 +108,12 @@ internal class SettingsViewModel @Inject constructor(
         viewModelScope.launch { attempt { sound.fade.setFadeMs(fadeMs) } }
     }
 
-    /** Saves the loudness in the car; a connected car plays with it at once. */
-    fun setCarLoudness(loudness: CarLoudness) {
-        viewModelScope.launch { attempt { sound.carLoudness.setCarLoudness(loudness) } }
+    /**
+     * Saves one playback choice: the loudness in the car or the play count time. A connected car and
+     * the song that plays follow it at once.
+     */
+    fun changeSound(change: suspend SoundSettings.() -> Unit) {
+        viewModelScope.launch { attempt { sound.change() } }
     }
 
     /** Saves the colours of the app. The theme reads the same setting, so every screen changes at once. */
