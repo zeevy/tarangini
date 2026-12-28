@@ -42,7 +42,7 @@ leakcanary = "2.14"
 licensee = "1.14.1"
 
 [libraries]
-androidx-core = { group = "androidx.core", name = "core", version = "1.12.0" }
+androidx-core = { group = "androidx.core", name = "core", version = "1.20.0" }
 # Build logic
 androidx-benchmark-macro-junit4 = { group = "androidx.benchmark", name = "benchmark-macro-junit4", version.ref = "androidxBenchmark" }
 androidx-profileinstaller = { group = "androidx.profileinstaller", name = "profileinstaller", version.ref = "androidxProfileInstaller" }
